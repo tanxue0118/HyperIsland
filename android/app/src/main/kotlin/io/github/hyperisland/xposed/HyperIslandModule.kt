@@ -65,6 +65,9 @@ import io.github.hyperisland.xposed.hook.ScreenRecorder.ScreenRecorderHook
 import io.github.hyperisland.xposed.hook.SystemUI.toast.ToastUiInterceptHook
 import io.github.hyperisland.xposed.hook.SystemUI.extensions.UnlockAllFocusHook
 import io.github.hyperisland.xposed.hook.UnlockFocusAuthHook
+// ── 地铁导航（下游自有功能，见 docs/metro-port.md）──
+import io.github.hyperisland.xposed.metro.AmapMetroHook
+import io.github.hyperisland.xposed.metro.MetroBridge
 import io.github.libxposed.api.XposedModuleInterface.PackageLoadedParam
 import io.github.libxposed.api.XposedModule
 import io.github.hyperisland.xposed.utils.HookUtils
@@ -174,6 +177,10 @@ class HyperIslandModule : XposedModule() {
                 // Home Assistant 拓展：不建后台服务，只注入 SystemUI；启用与否在 Hook 内部按配置判断，
                 // 因此总开关无需重启 SystemUI。
                 HomeAssistantIslandHook.init(this, param)
+
+                // 地铁：SystemUI 侧接收地图进程上报的状态，走上游岛投递管线渲染。
+                // 注册点在 Application#attachBaseContext（不占用上游已 hook 的 onCreate）。
+                MetroBridge.init(this, param)
             }
 
             "miui.systemui.plugin" ->
@@ -211,6 +218,11 @@ class HyperIslandModule : XposedModule() {
                 if (LockscreenWidgetPageHook.isDeviceCenterMode()) {
                     LockscreenNegativePageHook.init(this, param)
                 }
+
+            // ── 地铁导航：取数端 ──
+            // 只读高德内存里的行程对象，归一成 MetroState 后广播给 SystemUI，不发通知、不碰岛参数。
+            // 开关在 Hook 内部按 pref_metro_island 判断，关掉时零注入。
+            "com.autonavi.minimap" -> AmapMetroHook.init(this, param)
 
         }
     }
