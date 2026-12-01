@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      纯 Compose + miuix 的 App 只需要一个没有 ActionBar、没有 Material 依赖的壳主题。
+      miuix 自己管颜色，主题这里只负责「窗口背景别闪白/闪黑」。
+      parent 用系统 Material 而不是 com.google.android.material：缓存里没有 material 库。
+    -->
+    <style name="Theme.SuperIsland" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+</resources>

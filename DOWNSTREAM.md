@@ -114,7 +114,15 @@ adb shell "logcat -d | grep -i hyperisland | tail -30"
 | 上游 Hook 注册 | `HyperIslandModule.kt` 里加一行 | **这属于改上游文件**，登记到 §7 |
 | 地铁 UI 页面 | `compose/page/metro/` | 复用上游 `component/` 下的 Miuix 组件 |
 
-## 6. 与旧工程 `com.auto.superisland` 的关系
+## 6. 文档放哪
+
+| 位置 | 内容 |
+|---|---|
+| `downstream-docs/` | **本站自有文档**（地铁方案、取数语义、岛协议、上游整合分析、旧模块设计归档）。索引见 [downstream-docs/README.md](downstream-docs/README.md) |
+| `docs/` | **上游的 VitePress 文档站**，不要往里放我们的文件（会被当成页面参与构建） |
+| `ISLAND.md` / `AGENTS.md` | 上游权威参考（改视觉类 Hook 前必读 `ISLAND.md`） |
+
+## 7. 与旧工程 `com.auto.superisland` 的关系
 
 旧工程（`D:\自动上岛\app-superisland`）是本仓库出现之前独立开发的版本，已完成：
 
@@ -131,7 +139,7 @@ adb shell "logcat -d | grep -i hyperisland | tail -30"
 libxposed 对同一 `Executable` 的二次 hook 是**覆盖**而非叠加，会出现互相顶掉、行为不可预期。
 用本仓库后，应停用 `com.auto.superisland`。
 
-## 7. 本地改动登记（改到上游文件时在此记录）
+## 8. 本地改动登记（改到上游文件时在此记录）
 
 | 日期 | 文件 | 改动 | 冲突风险 |
 |---|---|---|---|
@@ -140,7 +148,7 @@ libxposed 对同一 `Executable` 的二次 hook 是**覆盖**而非叠加，会�
 
 ---
 
-## 8. 上游合并时的注意事项
+## 9. 上游合并时的注意事项
 
 1. `HyperIslandModule.kt`、`ConfigManager.kt`、`ConfigSectionRegistry.kt` 是上游高频改动文件，冲突优先看这三个。
 2. 上游改了 `islanddispatch` 的 `IslandRequest` 字段，我们的调用点要跟着改（编译器会直接报错，不会静默出错）。

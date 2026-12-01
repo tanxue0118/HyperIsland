@@ -9,7 +9,7 @@ package io.github.hyperisland.xposed.metro
  *   （0 在岛上是「到站」语义，会造假到站）。
  * - `remainStops` 是**乘客还剩几站下车**，不是车辆还剩几站。
  *   高德的 `Trip.station_left` 是车辆语义（「一辆在途车距离某站还隔着几站」，UI 显示还 +1），
- *   不能直接用，详见 `docs/metro-port.md` §7。
+ *   不能直接用，详见 `downstream-docs/metro-port.md` §7。
  *
  * 数据来源：[source] 只用于日志与诊断 —— `amap` / `baidu` / `text` / `selftest`。
  */

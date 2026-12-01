@@ -65,7 +65,7 @@ import io.github.hyperisland.xposed.hook.ScreenRecorder.ScreenRecorderHook
 import io.github.hyperisland.xposed.hook.SystemUI.toast.ToastUiInterceptHook
 import io.github.hyperisland.xposed.hook.SystemUI.extensions.UnlockAllFocusHook
 import io.github.hyperisland.xposed.hook.UnlockFocusAuthHook
-// ── 地铁导航（下游自有功能，见 docs/metro-port.md）──
+// ── 地铁导航（下游自有功能，见 downstream-docs/metro-port.md）──
 import io.github.hyperisland.xposed.metro.AmapMetroHook
 import io.github.hyperisland.xposed.metro.MetroBridge
 import io.github.libxposed.api.XposedModuleInterface.PackageLoadedParam

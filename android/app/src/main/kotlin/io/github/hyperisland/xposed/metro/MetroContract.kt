@@ -11,7 +11,7 @@ import android.os.Bundle
  * 或持有 `io.github.hyperisland.SEND_ISLAND` 权限的发送方。
  * 从地图进程发的广播会被直接丢弃，所以这里走**自己的** receiver。
  *
- * 具体推导见 `docs/metro-port.md` §2。
+ * 具体推导见 `downstream-docs/metro-port.md` §2。
  */
 object MetroContract {
 
