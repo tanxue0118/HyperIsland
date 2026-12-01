@@ -161,17 +161,19 @@ SystemUI 进程 (com.android.systemui)
 
 ## 8. 实施顺序
 
-| 步骤 | 内容 | 验收 |
-|---|---|---|
-| 1 | `MetroContract` + `MetroState` + `MetroIslandMapper` | 编译通过 |
-| 2 | `MetroBridge`（SystemUI 侧 receiver + `attach` 注册）+ 模块注册 | 日志出现 `MetroBridge registered` |
-| 3 | 自测：`adb shell am broadcast -a <METRO_SELF_TEST>` | 岛上出现假数据 —— **先证明管线通** |
-| 4 | `AmapMetroHook`（地图进程取数 + 心跳广播） | 日志出现 `METRO state ...`，且自测广播被真实数据替换 |
-| 5 | 真机走一趟地铁 | 岛随站数变化 |
-| 6 | v2：`HyperIslandNotification` 直构，上大岛分区 + 小岛环形进度 + 结束按钮 | 视觉验收 |
+| 步骤 | 内容 | 验收 | 状态 |
+|---|---|---|---|
+| 1 | `MetroContract` + `MetroState` + `MetroIslandMapper` | 编译通过 | ✅ 已完成 |
+| 2 | `MetroBridge`（SystemUI 侧 receiver + `attach` 注册）+ 模块注册 | 日志出现 `MetroBridge registered` | ✅ 代码完成，**未真机验证** |
+| 3 | 自测：`adb shell am broadcast -a io.github.hyperisland.action.METRO_SELF_TEST -p com.android.systemui` | 岛上出现假数据 —— **先证明管线通** | ⏸ 等设备 |
+| 4 | `AmapMetroHook`（地图进程取数 + 心跳广播） | 日志出现 `STATE line=...`，且自测广播被真实数据替换 | ✅ 代码完成，**未真机验证** |
+| 5 | 真机走一趟地铁 | 岛随站数变化 | ⏸ 等设备 |
+| 6 | v2：`HyperIslandNotification` 直构，上大岛分区 + 小岛环形进度 + 结束按钮 | 视觉验收 | 📋 未开始（**没设备也能做**） |
 
 **第 3 步是关键**：把「管线通不通」和「高德取不取到数」彻底分开，避免又出现
 0.5.0 那种「混在一起测、失败不知道哪断」的情况。
+
+进度与后续任务详见 [HANDOVER.md](HANDOVER.md)。
 
 ---
 

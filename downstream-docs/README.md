@@ -11,6 +11,8 @@
 
 | 文档 | 内容 |
 |---|---|
+| [HANDOVER.md](HANDOVER.md) | **交接：当前状态**。已完成 / 未验证 / 没设备时能做什么 / 设备回来后第一件事 |
+| [NEXT-PROMPT.md](NEXT-PROMPT.md) | **新对话可直接粘贴的提示词** |
 | [metro-port.md](metro-port.md) | **移植方案**：为什么不能照搬旧工程、三条路对比、文件布局、数据流、能力对照、实施顺序 |
 | [metro/fixes-0.7.0.md](metro/fixes-0.7.0.md) | 旧工程的 0.7.0 修复记录：**岛被撤的真因是小米 XMS 授权**（不是准入、不是载荷），含完整真机日志证据 |
 | [metro/amap-callback-semantics.md](metro/amap-callback-semantics.md) | **高德取数语义定论**：`Trip.station_left` 是车辆语义、哪些是死字段、当前段怎么判定、剩余站数算法 |
@@ -59,10 +61,13 @@
 ## 3. 阅读顺序（新人/新对话）
 
 1. 根目录 [DOWNSTREAM.md](../DOWNSTREAM.md) —— 仓库怎么用
-2. [metro-port.md](metro-port.md) —— 地铁怎么搬
-3. [metro/amap-callback-semantics.md](metro/amap-callback-semantics.md) —— 取数规则（**最容易踩坑的一篇**）
-4. [metro/fixes-0.7.0.md](metro/fixes-0.7.0.md) —— 岛为什么以前上不去
-5. [metro/island-injection-protocol.md](metro/island-injection-protocol.md) —— 岛协议细节（需要动载荷时读）
+2. [HANDOVER.md](HANDOVER.md) —— 现在做到哪了、下一步做什么
+3. [metro-port.md](metro-port.md) —— 地铁怎么搬
+4. [metro/amap-callback-semantics.md](metro/amap-callback-semantics.md) —— 取数规则（**最容易踩坑的一篇**）
+5. [metro/fixes-0.7.0.md](metro/fixes-0.7.0.md) —— 岛为什么以前上不去
+6. [metro/island-injection-protocol.md](metro/island-injection-protocol.md) —— 岛协议细节（需要动载荷时读）
+
+开新对话时直接粘贴 [NEXT-PROMPT.md](NEXT-PROMPT.md) 里的提示词。
 
 > 所有历史文档里的「最终根因 / 已修复」字样都要先质疑，
 > 以 `fixes-0.7.0.md` 和 `amap-callback-semantics.md` 为准。
